@@ -3,6 +3,8 @@ import os
 import tempfile
 import unittest
 
+from bs4 import BeautifulSoup
+
 from app import create_app
 from config import Config
 from extensions import db
@@ -207,6 +209,129 @@ class AdminContentManagementTests(unittest.TestCase):
         self.assertEqual(news_unpublish.status_code, 302)
         with self.app.app_context():
             self.assertFalse(db.session.get(News, article_id).published)
+
+    def test_published_plain_text_article_preserves_paragraphs_and_line_breaks(self):
+        content = (
+            "Our logo represents our commitment to innovation, creativity, "
+            "professionalism, and transforming ideas into digital solutions.\r\n\r\n"
+            "As we continue to grow, we are focused on building a brand that our "
+            "clients can recognize, trust, and proudly associate with quality technology services.\r\n\r\n"
+            "💻 What We Do\r\n\r\n"
+            "Professional Website Development\r\n"
+            "School Websites and Student Portals\r\n"
+            "E-commerce Websites\r\n"
+            "Custom Web Applications\r\n"
+            "Business Digital Solutions"
+        )
+        response = self.client.post(
+            "/admin/news/new",
+            data={
+                "title": "Formatting Preservation Story",
+                "summary": "A story used to verify publishing format.",
+                "content": content,
+                "author": "Editor",
+                "published": "on",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+
+        with self.app.app_context():
+            article = News.query.filter_by(title="Formatting Preservation Story").one()
+            self.assertTrue(article.published)
+            self.assertEqual(article.content, content)
+            article_id = article.id
+            slug = article.slug
+
+        edit_response = self.client.get(f"/admin/news/{article_id}/edit")
+        editor = BeautifulSoup(edit_response.data, "html.parser")
+        self.assertEqual(editor.find("textarea", id="content").get_text(), content)
+
+        public_response = self.client.get(f"/news/{slug}")
+        self.assertEqual(public_response.status_code, 200)
+        public_page = BeautifulSoup(public_response.data, "html.parser")
+        article_body = public_page.select_one(".detail-content")
+        paragraphs = article_body.find_all("p", recursive=False)
+        self.assertEqual(
+            [paragraph.get_text(separator="\n", strip=True) for paragraph in paragraphs],
+            [
+                "Our logo represents our commitment to innovation, creativity, professionalism, and transforming ideas into digital solutions.",
+                "As we continue to grow, we are focused on building a brand that our clients can recognize, trust, and proudly associate with quality technology services.",
+                "💻 What We Do",
+                "Professional Website Development\nSchool Websites and Student Portals\nE-commerce Websites\nCustom Web Applications\nBusiness Digital Solutions",
+            ],
+        )
+
+        api_response = self.client.get(f"/api/news/{slug}")
+        self.assertEqual(api_response.status_code, 200)
+        self.assertIn("<p>💻 What We Do</p>", api_response.json["content"])
+        self.assertIn("<br>", api_response.json["content"])
+
+    def test_published_rich_content_keeps_formatting_and_removes_unsafe_markup(self):
+        content = (
+            '<h2>💻 What We Do</h2><p onclick="alert(1)">Professional '
+            '<strong>website development</strong> with <em>accessible</em> formatting. '
+            '<a href="javascript:alert(1)" target="_blank">Read more</a></p>'
+            "<ul><li>School websites</li><li>E-commerce websites</li></ul>"
+            "<script>alert('unsafe')</script>"
+        )
+        response = self.client.post(
+            "/admin/news/new",
+            data={
+                "title": "Rich Formatting Story",
+                "summary": "A rich story used to verify safe publishing.",
+                "content": content,
+                "published": "on",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            article = News.query.filter_by(title="Rich Formatting Story").one()
+            self.assertEqual(article.content, content)
+            slug = article.slug
+
+        public_response = self.client.get(f"/news/{slug}")
+        public_page = BeautifulSoup(public_response.data, "html.parser")
+        article_body = public_page.select_one(".detail-content")
+        self.assertEqual(article_body.h2.get_text(), "💻 What We Do")
+        self.assertIsNotNone(article_body.strong)
+        self.assertIsNotNone(article_body.em)
+        self.assertEqual(len(article_body.select("ul > li")), 2)
+        self.assertNotIn("onclick", str(article_body))
+        self.assertNotIn("javascript:", str(article_body))
+        self.assertIsNone(article_body.script)
+        self.assertNotIn("unsafe", article_body.get_text())
+
+        api_content = self.client.get(f"/api/news/{slug}").json["content"]
+        self.assertIn("<h2>", api_content)
+        self.assertNotIn("javascript:", api_content)
+        self.assertNotIn("<script", api_content)
+
+    def test_published_product_description_preserves_newlines_on_page_and_api(self):
+        description = "First product paragraph.\n\nSecond product paragraph."
+        response = self.client.post(
+            "/admin/products/new",
+            data={
+                "name": "Multiline Product",
+                "description": description,
+                "price": "12.00",
+                "published": "on",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+
+        public_response = self.client.get("/products/multiline-product")
+        self.assertEqual(public_response.status_code, 200)
+        public_page = BeautifulSoup(public_response.data, "html.parser")
+        paragraphs = public_page.select(".detail-content > p")
+        self.assertEqual(
+            [paragraph.get_text(strip=True) for paragraph in paragraphs],
+            ["First product paragraph.", "Second product paragraph."],
+        )
+
+        api_response = self.client.get("/api/products/multiline-product")
+        self.assertEqual(api_response.status_code, 200)
+        self.assertIn("<p>First product paragraph.</p>", api_response.json["description"])
+        self.assertIn("<p>Second product paragraph.</p>", api_response.json["description"])
 
     def test_invalid_project_request_renders_validation_instead_of_crashing(self):
         response = self.client.post(

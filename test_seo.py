@@ -148,7 +148,7 @@ class SearchEngineOptimizationTests(unittest.TestCase):
 
         self.assertEqual(
             soup.h1.get_text(" ", strip=True),
-            "DeeCoder Technologies: Engineering the Digital Future",
+            "DeeCoder Technologies builds digital tools for real-world work.",
         )
         self.assertIn(
             "DeeCoder Technologies logo",

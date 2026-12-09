@@ -1,5 +1,4 @@
 import requests
-from requests.exceptions import RequestException
 
 session = requests.Session()
 base_url = "http://127.0.0.1:5000"

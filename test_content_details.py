@@ -50,6 +50,13 @@ class SharedContentDetailTests(unittest.TestCase):
                         published=True,
                         published_at=datetime(2026, 3, 1, tzinfo=timezone.utc),
                     ),
+                    News(
+                        title="Middle article draft",
+                        slug="middle-article-draft",
+                        summary="Draft content should not appear in public search.",
+                        content="<p>Private draft body.</p>",
+                        published=False,
+                    ),
                     Product(
                         name="First product",
                         slug="first-product",
@@ -133,6 +140,19 @@ class SharedContentDetailTests(unittest.TestCase):
         for response in (homepage, products):
             self.assertIn(b'href="/products/first-product"', response.data)
             self.assertIn(b'href="/products/second-product"', response.data)
+
+    def test_news_search_matches_published_content_and_excludes_drafts(self):
+        response = self.client.get("/news?q=Middle")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Middle article", response.data)
+        self.assertNotIn(b"Newest article", response.data)
+        self.assertNotIn(b"Middle article draft", response.data)
+        self.assertIn(b'name="q" value="Middle"', response.data)
+
+        no_results = self.client.get("/news?q=not-found")
+        self.assertEqual(no_results.status_code, 200)
+        self.assertIn(b"No published articles match", no_results.data)
 
     def test_unknown_or_unpublished_content_returns_not_found(self):
         self.assertEqual(self.client.get("/news/missing-article").status_code, 404)

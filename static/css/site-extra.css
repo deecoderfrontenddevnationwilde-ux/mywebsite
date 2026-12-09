@@ -58,7 +58,7 @@
     margin-top: 2rem;
 }
 .contact-page-grid .contact-info {
-    padding: 1.25rem 0;
+    padding: 1.5rem;
 }
 .contact-page-grid .contact-info h2 {
     margin-bottom: 0.75rem;
@@ -151,7 +151,7 @@
         gap: 1rem;
     }
     .contact-page-grid .contact-info {
-        padding: 0;
+        padding: 1.25rem;
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -546,6 +546,12 @@
 }
 .project-body > p {
     max-height: calc(1.65em * 3);
+}
+.service-card p,
+.project-body > p,
+.product-video-copy p,
+.detail-deck {
+    white-space: pre-line;
 }
 .project-tags {
     align-items: center;

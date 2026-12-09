@@ -28,9 +28,9 @@
             <article class="project-card reveal">
                 {% if product.featured %}<span class="card-badge">Featured</span>{% endif %}
                 {% if product.image %}
-                <img src="{{ url_for('public.uploaded_file', filename=product.image) }}" alt="{{ product.name }}">
+                <img src="{{ url_for('public.uploaded_file', filename=product.image) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                 {% else %}
-                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ product.name }}">
+                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                 {% endif %}
                 <div class="project-body">
                     <h3>{{ product.name }}</h3>

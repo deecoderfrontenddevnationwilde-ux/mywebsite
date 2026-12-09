@@ -18,11 +18,11 @@
             {% for project in projects %}
             <article class="project-card reveal">
                 {% if project.image and project.image.startswith('static:') %}
-                <img src="{{ url_for('static', filename=project.image[7:]) }}" alt="{{ project.title }}">
+                <img src="{{ url_for('static', filename=project.image[7:]) }}" alt="{{ project.title }}" loading="lazy" decoding="async">
                 {% elif project.image %}
-                <img src="{{ url_for('public.uploaded_file', filename=project.image) }}" alt="{{ project.title }}">
+                <img src="{{ url_for('public.uploaded_file', filename=project.image) }}" alt="{{ project.title }}" loading="lazy" decoding="async">
                 {% else %}
-                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ project.title }}">
+                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ project.title }}" loading="lazy" decoding="async">
                 {% endif %}
                 <div class="project-body">
                     <h3>{{ project.title }}</h3>

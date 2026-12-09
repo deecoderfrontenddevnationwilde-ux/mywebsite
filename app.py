@@ -13,6 +13,7 @@ load_dotenv()  # reads .env into environment variables before Config is built
 
 from config import Config, normalize_database_uri
 from extensions import db, migrate, csrf
+from services.content_formatting import format_published_content
 
 
 def seo_site_url(site_url):
@@ -67,6 +68,7 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.request_class = UploadAwareRequest
     app.config.from_object(config_class)
+    app.add_template_filter(format_published_content, "formatted_content")
     app.config["SQLALCHEMY_DATABASE_URI"] = normalize_database_uri(
         app.config["SQLALCHEMY_DATABASE_URI"],
         require_absolute_sqlite=app.config.get("FLASK_ENV") == "production",

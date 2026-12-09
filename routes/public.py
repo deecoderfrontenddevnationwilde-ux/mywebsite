@@ -90,12 +90,27 @@ def privacy():
 @public_bp.route("/news")
 def news_list():
     page = request.args.get("page", 1, type=int)
-    pagination = (
-        News.query.filter_by(published=True)
-        .order_by(News.published_at.desc(), News.created_at.desc())
-        .paginate(page=page, per_page=9, error_out=False)
+    search_query = request.args.get("q", "", type=str).strip()[:100]
+    query = News.query.filter_by(published=True)
+    if search_query:
+        search_pattern = f"%{search_query}%"
+        query = query.filter(
+            or_(
+                News.title.ilike(search_pattern),
+                News.summary.ilike(search_pattern),
+                News.content.ilike(search_pattern),
+                News.author.ilike(search_pattern),
+            )
+        )
+    pagination = query.order_by(News.published_at.desc(), News.created_at.desc()).paginate(
+        page=page, per_page=9, error_out=False
     )
-    return render_template("news.html", pagination=pagination, articles=pagination.items)
+    return render_template(
+        "news.html",
+        pagination=pagination,
+        articles=pagination.items,
+        search_query=search_query,
+    )
 
 
 @public_bp.route("/news/<slug>")

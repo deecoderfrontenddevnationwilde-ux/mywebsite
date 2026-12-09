@@ -10,6 +10,7 @@ from functools import wraps
 
 from flask import session, redirect, url_for, flash, g
 
+from extensions import db
 from models import AdminUser
 
 
@@ -27,7 +28,7 @@ def get_current_admin():
     if "admin_id" not in session:
         return None
     if "_admin_cache" not in g:
-        g._admin_cache = AdminUser.query.get(session["admin_id"])
+        g._admin_cache = db.session.get(AdminUser, session["admin_id"])
     return g._admin_cache
 
 

@@ -149,7 +149,7 @@ def offers_new():
 @admin_bp.route("/offers/<int:offer_id>/edit", methods=["GET", "POST"])
 @login_required
 def offers_edit(offer_id):
-    offer = ServiceOffer.query.get_or_404(offer_id)
+    offer = db.get_or_404(ServiceOffer, offer_id)
     if request.method == "POST":
         title = (request.form.get("title") or "").strip()
         description = (request.form.get("description") or "").strip()
@@ -178,7 +178,7 @@ def offers_edit(offer_id):
 @admin_bp.route("/offers/<int:offer_id>/delete", methods=["POST"])
 @login_required
 def offers_delete(offer_id):
-    offer = ServiceOffer.query.get_or_404(offer_id)
+    offer = db.get_or_404(ServiceOffer, offer_id)
     db.session.delete(offer)
     db.session.commit()
     flash("Offer deleted.", "success")
@@ -209,9 +209,9 @@ def projects_new():
 @admin_bp.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])
 @login_required
 def projects_edit(project_id):
-    project = FeaturedProject.query.get_or_404(project_id)
+    project = db.get_or_404(FeaturedProject, project_id)
     if request.method == "POST":
-        updated, error = _project_from_request(project)
+        _, error = _project_from_request(project)
         if error:
             return render_template("admin/project_form.html", project=project, form=request.form)
         db.session.commit()
@@ -223,7 +223,7 @@ def projects_edit(project_id):
 @admin_bp.route("/projects/<int:project_id>/delete", methods=["POST"])
 @login_required
 def projects_delete(project_id):
-    project = FeaturedProject.query.get_or_404(project_id)
+    project = db.get_or_404(FeaturedProject, project_id)
     db.session.delete(project)
     db.session.commit()
     flash("Featured project deleted.", "success")
@@ -322,7 +322,7 @@ def news_new():
 @admin_bp.route("/news/<int:article_id>/edit", methods=["GET", "POST"])
 @login_required
 def news_edit(article_id):
-    article = News.query.get_or_404(article_id)
+    article = db.get_or_404(News, article_id)
 
     if request.method == "POST":
         title = (request.form.get("title") or "").strip()
@@ -379,7 +379,7 @@ def news_edit(article_id):
 @admin_bp.route("/news/<int:article_id>/delete", methods=["POST"])
 @login_required
 def news_delete(article_id):
-    article = News.query.get_or_404(article_id)
+    article = db.get_or_404(News, article_id)
     db.session.delete(article)
     db.session.commit()
     flash("News article deleted.", "success")
@@ -478,7 +478,7 @@ def products_new():
 @admin_bp.route("/products/<int:product_id>/edit", methods=["GET", "POST"])
 @login_required
 def products_edit(product_id):
-    product = Product.query.get_or_404(product_id)
+    product = db.get_or_404(Product, product_id)
 
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
@@ -554,7 +554,7 @@ def products_edit(product_id):
 @admin_bp.route("/products/<int:product_id>/delete", methods=["POST"])
 @login_required
 def products_delete(product_id):
-    product = Product.query.get_or_404(product_id)
+    product = db.get_or_404(Product, product_id)
     db.session.delete(product)
     db.session.commit()
     flash("Product deleted.", "success")
@@ -699,7 +699,7 @@ def videos_upload_complete():
     description = (payload.get("description") or "").strip()
     if not title or len(title) > 200 or not description:
         return jsonify(success=False, message="Enter a title (up to 200 characters) and a short description."), 400
-    product_video = ProductVideo.query.get(video_id) if video_id is not None else None
+    product_video = db.session.get(ProductVideo, video_id) if video_id is not None else None
     if video_id is not None and product_video is None:
         return jsonify(success=False, message="The product video to update was not found."), 404
 
@@ -802,7 +802,7 @@ def videos_upload_abort():
 @admin_bp.route("/videos/<int:video_id>/edit", methods=["GET", "POST"])
 @login_required
 def videos_edit(video_id):
-    video = ProductVideo.query.get_or_404(video_id)
+    video = db.get_or_404(ProductVideo, video_id)
     if request.method == "POST":
         title = (request.form.get("title") or "").strip()
         description = (request.form.get("description") or "").strip()
@@ -855,7 +855,7 @@ def videos_edit(video_id):
             flash("The video details could not be saved. Please try again.", "error")
             return render_template(
                 "admin/video_form.html",
-                video=ProductVideo.query.get_or_404(video_id),
+                video=db.get_or_404(ProductVideo, video_id),
                 form=request.form,
             )
 
@@ -877,7 +877,7 @@ def videos_edit(video_id):
 @admin_bp.route("/videos/<int:video_id>/delete", methods=["POST"])
 @login_required
 def videos_delete(video_id):
-    video = ProductVideo.query.get_or_404(video_id)
+    video = db.get_or_404(ProductVideo, video_id)
     media_paths = [video.video_path, video.thumbnail_path]
     db.session.delete(video)
     db.session.commit()
@@ -935,7 +935,7 @@ def subscribers_index():
 @admin_bp.route("/subscribers/<int:subscriber_id>/deactivate", methods=["POST"])
 @login_required
 def subscriber_deactivate(subscriber_id):
-    subscriber = Subscriber.query.get_or_404(subscriber_id)
+    subscriber = db.get_or_404(Subscriber, subscriber_id)
     subscriber.subscribed = False
     subscriber.unsubscribed_at = datetime.now(timezone.utc)
     db.session.commit()
@@ -946,7 +946,7 @@ def subscriber_deactivate(subscriber_id):
 @admin_bp.route("/subscribers/<int:subscriber_id>/delete", methods=["POST"])
 @login_required
 def subscriber_delete(subscriber_id):
-    subscriber = Subscriber.query.get_or_404(subscriber_id)
+    subscriber = db.get_or_404(Subscriber, subscriber_id)
     db.session.delete(subscriber)
     db.session.commit()
     flash("Subscriber removed.", "success")
@@ -1188,7 +1188,7 @@ def messages_index():
 @admin_bp.route("/messages/<int:message_id>")
 @login_required
 def message_detail(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     if not message.is_read:
         message.is_read = True
         db.session.add(
@@ -1214,7 +1214,7 @@ def message_detail(message_id):
 @admin_bp.route("/messages/<int:message_id>/read", methods=["POST"])
 @login_required
 def message_set_read(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     is_read = request.form.get("is_read") == "1"
     if message.is_read != is_read:
         message.is_read = is_read
@@ -1237,7 +1237,7 @@ def message_set_read(message_id):
 @admin_bp.route("/messages/<int:message_id>/status", methods=["POST"])
 @login_required
 def message_set_work_status(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     new_status = (request.form.get("status") or "").upper()
     allowed_statuses = {
         ContactMessage.STATUS_PENDING,
@@ -1269,7 +1269,7 @@ def message_set_work_status(message_id):
 @admin_bp.route("/messages/<int:message_id>/archive", methods=["POST"])
 @login_required
 def message_archive(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     archive = request.form.get("archived") == "1"
     if message.deleted_at:
         flash("Restore this message from Trash before archiving it.", "error")
@@ -1299,7 +1299,7 @@ def message_archive(message_id):
 @admin_bp.route("/messages/<int:message_id>/trash", methods=["POST"])
 @login_required
 def message_trash(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     if message.deleted_at is None:
         message.deleted_at = datetime.now(timezone.utc)
         db.session.add(
@@ -1319,7 +1319,7 @@ def message_trash(message_id):
 @admin_bp.route("/messages/<int:message_id>/restore", methods=["POST"])
 @login_required
 def message_restore(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     if message.deleted_at is None:
         flash("This message is not in Trash.", "error")
     else:
@@ -1341,7 +1341,7 @@ def message_restore(message_id):
 @admin_bp.route("/messages/<int:message_id>/delete-permanently", methods=["POST"])
 @login_required
 def message_delete_permanently(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     if message.deleted_at is None:
         flash("Move the message to Trash before permanently deleting it.", "error")
         return redirect(url_for("admin.message_detail", message_id=message.id))
@@ -1459,7 +1459,7 @@ def messages_bulk_action():
 @admin_bp.route("/messages/<int:message_id>/priority", methods=["POST"])
 @login_required
 def message_set_priority(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     priority = (request.form.get("priority") or "").upper()
     if priority not in {"LOW", "NORMAL", "HIGH", "URGENT"}:
         flash("Choose a valid priority.", "error")
@@ -1484,7 +1484,7 @@ def message_set_priority(message_id):
 @admin_bp.route("/messages/<int:message_id>/note", methods=["POST"])
 @login_required
 def message_save_internal_note(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     note = (request.form.get("internal_note") or "").strip()
     if len(note) > 10000:
         flash("Internal notes must be 10,000 characters or fewer.", "error")
@@ -1508,7 +1508,7 @@ def message_save_internal_note(message_id):
 @admin_bp.route("/messages/<int:message_id>/reply", methods=["POST"])
 @login_required
 def message_reply(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     reply_text = (request.form.get("reply") or "").strip()
     recipient = (request.form.get("recipient_email") or message.email).strip()
     email_subject = (request.form.get("email_subject") or "").strip()
@@ -1561,7 +1561,7 @@ def message_reply(message_id):
 @admin_bp.route("/messages/<int:message_id>/activities/<int:activity_id>/retry", methods=["POST"])
 @login_required
 def message_email_retry(message_id, activity_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     activity = ContactMessageActivity.query.filter_by(
         id=activity_id,
         contact_message_id=message.id,
@@ -1581,7 +1581,7 @@ def message_email_retry(message_id, activity_id):
 @admin_bp.route("/messages/<int:message_id>/approve", methods=["POST"])
 @login_required
 def message_approve(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     admin_note = (request.form.get("admin_note") or "").strip()
     internal_note = request.form.get("internal_note")
     token = (request.form.get("request_token") or "").strip()
@@ -1649,7 +1649,7 @@ def message_approve(message_id):
 @admin_bp.route("/messages/<int:message_id>/decline", methods=["POST"])
 @login_required
 def message_decline(message_id):
-    message = ContactMessage.query.get_or_404(message_id)
+    message = db.get_or_404(ContactMessage, message_id)
     admin_note = (request.form.get("admin_note") or "").strip()
     internal_note = request.form.get("internal_note")
     token = (request.form.get("request_token") or "").strip()

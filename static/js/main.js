@@ -16,11 +16,13 @@ document.addEventListener('DOMContentLoaded', () => {
         menuBtn.addEventListener('click', () => {
             menuBtn.classList.toggle('active');
             navLinks.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(navLinks.classList.contains('open')));
         });
         navLinks.querySelectorAll('a').forEach(a => {
             a.addEventListener('click', () => {
                 menuBtn.classList.remove('active');
                 navLinks.classList.remove('open');
+                menuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }
@@ -262,18 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updatePlayState();
     });
 
-    // Reveal on scroll
-    const revealObs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('visible');
-                if (e.target.classList.contains('skill-cat')) e.target.classList.add('revealed');
-                revealObs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal, .skill-cat').forEach(el => revealObs.observe(el));
-
     // Expand or collapse homepage service offers
     const servicesToggle = document.getElementById('servicesToggle');
     if (servicesToggle) {
@@ -287,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Counters
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let counted = false;
     const counterObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -294,6 +285,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 counted = true;
                 document.querySelectorAll('.counter').forEach(c => {
                     const target = +c.dataset.target;
+                    if (prefersReducedMotion) {
+                        c.textContent = target === 99 ? target + '%' : target + '+';
+                        return;
+                    }
                     const start = performance.now();
                     const dur = 1600;
                     const tick = (now) => {
@@ -330,20 +325,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Active nav link highlighting while scrolling the homepage
+    // Keep section links and page links active on both the homepage and inner pages.
     const sections = document.querySelectorAll('header[id], section[id]');
-    const links = document.querySelectorAll('.nav-links a:not(.nav-cta)');
-    if (sections.length && links.length) {
-        window.addEventListener('scroll', () => {
-            let cur = '';
-            sections.forEach(s => {
-                if (window.scrollY >= s.offsetTop - 140) cur = s.id;
+    const links = document.querySelectorAll('.nav-links a');
+    if (links.length) {
+        const updateActiveLinks = () => {
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+                if (window.scrollY >= sectionTop - 140) currentSection = section.id;
             });
-            links.forEach(a => {
-                const href = a.getAttribute('href') || '';
-                a.classList.toggle('active', href.endsWith('#' + cur) && cur !== '');
+            links.forEach(link => {
+                const linkUrl = new URL(link.href, window.location.href);
+                const samePath = linkUrl.pathname === window.location.pathname;
+                const sameSection = samePath && linkUrl.hash && linkUrl.hash === `#${currentSection}`;
+                const samePage = samePath && !linkUrl.hash && window.location.pathname !== '/';
+                link.classList.toggle('active', Boolean(sameSection || samePage));
+                if (sameSection) link.setAttribute('aria-current', 'location');
+                else if (samePage) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
             });
-        });
+        };
+        window.addEventListener('scroll', updateActiveLinks);
+        updateActiveLinks();
     }
 
     // Auto-dismiss server-rendered flash messages

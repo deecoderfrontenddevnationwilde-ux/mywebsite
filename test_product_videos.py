@@ -138,7 +138,7 @@ class ProductVideoTests(unittest.TestCase):
         self.assertNotIn(b"<span class=\"sr-only\">Seek Product walkthrough</span>", homepage.data)
         self.assertNotIn(b"<span class=\"sr-only\">Volume for Product walkthrough</span>", homepage.data)
         self.assertIn(b"site-extra.css?v=20261016-responsive-layout-2", homepage.data)
-        self.assertIn(b"main.js?v=20261016-shared-contact-forms", homepage.data)
+        self.assertIn(b"main.js?v=20261209-navy-beige-motion-1", homepage.data)
         media = self.client.get(f"/uploads/{original_video_path}")
         self.assertEqual(media.status_code, 200)
         self.assertTrue(media.data.startswith(b"\x00\x00\x00\x18ftypisom"))

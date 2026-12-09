@@ -161,7 +161,7 @@ with app.app_context():
         print(f"✓ Deleted offer: '{title}' (ID: {offer_id})")
         
         # Verify it's deleted
-        deleted = ServiceOffer.query.get(offer_id)
+        deleted = db.session.get(ServiceOffer, offer_id)
         if deleted is None:
             print("✓ Verified: Offer no longer exists in database")
     else:
@@ -179,7 +179,7 @@ with app.app_context():
         print(f"✓ Deleted project: '{title}' (ID: {proj_id})")
         
         # Verify it's deleted
-        deleted = FeaturedProject.query.get(proj_id)
+        deleted = db.session.get(FeaturedProject, proj_id)
         if deleted is None:
             print("✓ Verified: Project no longer exists in database")
     else:

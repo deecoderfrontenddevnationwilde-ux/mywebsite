@@ -6,27 +6,33 @@
     <div class="container">
         <div class="section-head">
             <h2>Latest <span>News</span></h2>
-            <p>Announcements, updates, and behind-the-scenes from the team.</p>
+            <p>Articles and updates published by DeeCoder Technologies.</p>
         </div>
     </div>
 </header>
 
 <section>
     <div class="container">
+        <form class="news-search" method="get" action="{{ url_for('public.news_list') }}" role="search">
+            <label class="sr-only" for="newsSearch">Search published articles</label>
+            <input id="newsSearch" type="search" name="q" value="{{ search_query }}" maxlength="100" placeholder="Search articles">
+            <button type="submit" class="btn btn-primary">Search</button>
+            {% if search_query %}<a href="{{ url_for('public.news_list') }}" class="text-link">Clear search</a>{% endif %}
+        </form>
         {% if articles %}
-        <div class="projects-grid">
+        <div class="projects-grid news-grid">
             {% for article in articles %}
             <article class="project-card reveal">
                 {% if article.featured_image %}
-                <img src="{{ url_for('public.uploaded_file', filename=article.featured_image) }}" alt="{{ article.title }}">
+                <img src="{{ url_for('public.uploaded_file', filename=article.featured_image) }}" alt="{{ article.title }}" loading="lazy" decoding="async">
                 {% else %}
-                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ article.title }}">
+                <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ article.title }}" loading="lazy" decoding="async">
                 {% endif %}
                 <div class="project-body">
                     <h3>{{ article.title }}</h3>
                     <p>{{ article.summary }}</p>
                     <div class="detail-meta" style="margin:0.5rem 0 0;">
-                        {% if article.published_at %}{{ article.published_at.strftime('%b %d, %Y') }}{% endif %}
+                        {% if article.published_at or article.created_at %}{{ (article.published_at or article.created_at).strftime('%b %d, %Y') }}{% endif %}
                         {% if article.author %} · {{ article.author }}{% endif %}
                     </div>
                     <div class="project-tags">
@@ -40,7 +46,7 @@
         {% if pagination.pages > 1 %}
         <div class="pagination">
             {% if pagination.has_prev %}
-                <a href="{{ url_for('public.news_list', page=pagination.prev_num) }}">&laquo; Prev</a>
+                <a href="{{ url_for('public.news_list', page=pagination.prev_num, q=search_query or None) }}">&laquo; Prev</a>
             {% else %}
                 <span class="disabled">&laquo; Prev</span>
             {% endif %}
@@ -49,14 +55,14 @@
                     {% if p == pagination.page %}
                         <span class="current">{{ p }}</span>
                     {% else %}
-                        <a href="{{ url_for('public.news_list', page=p) }}">{{ p }}</a>
+                        <a href="{{ url_for('public.news_list', page=p, q=search_query or None) }}">{{ p }}</a>
                     {% endif %}
                 {% else %}
                     <span>…</span>
                 {% endif %}
             {% endfor %}
             {% if pagination.has_next %}
-                <a href="{{ url_for('public.news_list', page=pagination.next_num) }}">Next &raquo;</a>
+                <a href="{{ url_for('public.news_list', page=pagination.next_num, q=search_query or None) }}">Next &raquo;</a>
             {% else %}
                 <span class="disabled">Next &raquo;</span>
             {% endif %}
@@ -64,7 +70,7 @@
         {% endif %}
 
         {% else %}
-        <div class="empty-state">No news articles published yet. Check back soon!</div>
+        <div class="empty-state">{% if search_query %}No published articles match “{{ search_query }}”.{% else %}No news articles published yet. Check back soon!{% endif %}</div>
         {% endif %}
     </div>
 </section>

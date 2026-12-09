@@ -12,6 +12,7 @@ from flask_wtf.csrf import validate_csrf
 
 from extensions import db
 from models import News, Product, Subscriber, ContactMessage, ContactMessageActivity
+from services.content_formatting import format_published_content
 from services.email_service import (
     send_contact_submission_confirmation,
     send_new_contact_notification,
@@ -69,7 +70,7 @@ def api_news_detail(slug):
     if not article:
         return jsonify({"error": "Article not found"}), 404
     data = _news_to_dict(article)
-    data["content"] = article.content
+    data["content"] = str(format_published_content(article.content))
     return jsonify(data)
 
 
@@ -85,7 +86,7 @@ def api_product_detail(slug):
     if not product:
         return jsonify({"error": "Product not found"}), 404
     data = _product_to_dict(product)
-    data["description"] = product.description
+    data["description"] = str(format_published_content(product.description))
     return jsonify(data)
 
 

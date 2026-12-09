@@ -56,7 +56,7 @@
         <div class="content-detail-layout">
             <main class="detail-main">
                 <article class="detail-content">
-                    {{ (item.content if content_type == 'news' else item.description)|safe }}
+                    {{ (item.content if content_type == 'news' else item.description)|formatted_content }}
                 </article>
 
                 {% if content_type == 'news' %}

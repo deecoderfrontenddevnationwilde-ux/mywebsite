@@ -92,7 +92,7 @@ with app.app_context():
     # Step 6: Edit the offer
     print("\n[STEP 6] ADMIN EDITS SERVICE OFFER")
     print("-" * 80)
-    offer_to_edit = ServiceOffer.query.get(test_offer.id)
+    offer_to_edit = db.session.get(ServiceOffer, test_offer.id)
     old_description = offer_to_edit.description
     offer_to_edit.description = "Advanced AI and ML integration services including model training, deployment, and optimization."
     db.session.commit()
@@ -145,7 +145,7 @@ with app.app_context():
     # Step 11: Delete the test offer
     print("\n[STEP 11] ADMIN DELETES SERVICE OFFER")
     print("-" * 80)
-    offer_to_delete = ServiceOffer.query.get(test_offer.id)
+    offer_to_delete = db.session.get(ServiceOffer, test_offer.id)
     if offer_to_delete:
         title = offer_to_delete.title
         db.session.delete(offer_to_delete)
@@ -153,7 +153,7 @@ with app.app_context():
         print(f"  ✓ Deleted: '{title}' (ID: {test_offer.id})")
         
         # Verify it's gone
-        deleted_check = ServiceOffer.query.get(test_offer.id)
+        deleted_check = db.session.get(ServiceOffer, test_offer.id)
         if deleted_check is None:
             print(f"  ✓ Verified: Item completely removed from database")
     
@@ -170,7 +170,7 @@ with app.app_context():
     # Step 13: Delete the test project
     print("\n[STEP 13] ADMIN DELETES FEATURED PROJECT")
     print("-" * 80)
-    project_to_delete = FeaturedProject.query.get(test_project.id)
+    project_to_delete = db.session.get(FeaturedProject, test_project.id)
     if project_to_delete:
         title = project_to_delete.title
         db.session.delete(project_to_delete)
@@ -178,7 +178,7 @@ with app.app_context():
         print(f"  ✓ Deleted: '{title}' (ID: {test_project.id})")
         
         # Verify it's gone
-        deleted_check = FeaturedProject.query.get(test_project.id)
+        deleted_check = db.session.get(FeaturedProject, test_project.id)
         if deleted_check is None:
             print(f"  ✓ Verified: Item completely removed from database")
     
