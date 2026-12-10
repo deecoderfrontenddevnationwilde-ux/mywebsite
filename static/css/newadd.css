@@ -26,7 +26,6 @@ body {
     color: var(--text);
     font-family: 'Inter', system-ui, sans-serif;
     line-height: 1.65;
-    overflow-x: hidden;
 }
 h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif;

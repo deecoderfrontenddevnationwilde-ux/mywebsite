@@ -249,13 +249,6 @@ body.motion-ready .motion-reveal.is-visible {
     will-change: auto;
 }
 
-body.motion-ready .motion-from-left:not(.is-visible) {
-    transform: translate3d(-38px, 0, 0) scale(0.96);
-}
-body.motion-ready .motion-from-right:not(.is-visible) {
-    transform: translate3d(38px, 0, 0) scale(0.96);
-}
-
 body.motion-ready .motion-image {
     clip-path: inset(0 100% 0 0 round 9px);
     opacity: 0.7;
