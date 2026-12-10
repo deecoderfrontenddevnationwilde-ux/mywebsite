@@ -9,20 +9,49 @@
 
     <!-- HERO -->
     <header class="hero" id="home">
-        <div class="container">
-            <div class="hero-grid">
-                <div>
-                    <span class="hero-badge">Web development · Digital products · Technical support</span>
-                    <h1>DeeCoder Technologies builds <em>digital tools for real-world work.</em></h1>
-                    <p>DeeCoder Technologies builds websites, web applications, e-commerce platforms, and educational systems shaped around the people who use them.</p>
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">Explore selected work <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                        <a href="#contact" class="btn btn-ghost">Discuss a project</a>
-                        <a href="https://wa.me/2348075346224" target="_blank" rel="noopener" class="btn btn-wa"><i class="ri-whatsapp-line"></i> WhatsApp</a>
-                    </div>
+        <div class="hero-carousel hero-background-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="DeeCoder brand banners">
+            <div class="hero-carousel-slides" aria-live="off">
+                <figure class="hero-carousel-slide is-active" data-carousel-slide aria-hidden="false">
+                    <img src="{{ url_for('static', filename='images/DeeCoder_technologies.png') }}" alt="DeeCoder Technologies brand banner" loading="eager" fetchpriority="high" decoding="async">
+                </figure>
+                <figure class="hero-carousel-slide" data-carousel-slide aria-hidden="true">
+                    <img src="{{ url_for('static', filename='images/DeeCoder Academy.png') }}" alt="DeeCoder Academy DevMastery learning platform banner" loading="eager" decoding="async">
+                </figure>
+            </div>
+            <div class="hero-carousel-controls">
+                <button class="hero-carousel-arrow" type="button" data-carousel-previous aria-label="Previous banner">
+                    <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+                </button>
+                <div class="hero-carousel-indicators" role="group" aria-label="Choose a brand banner">
+                    <button class="hero-carousel-indicator is-active" type="button" data-carousel-indicator aria-label="Show DeeCoder Technologies banner" aria-pressed="true"></button>
+                    <button class="hero-carousel-indicator" type="button" data-carousel-indicator aria-label="Show DeeCoder Academy banner" aria-pressed="false"></button>
                 </div>
-                <div class="hero-visual">
-                    <img src="{{ url_for('static', filename='images/DeeCoder_Technologies_icon.png') }}" alt="DeeCoder Technologies logo">
+                <button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Next banner">
+                    <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-grid hero-background-content">
+                <div class="hero-copy-stack">
+                    <div class="hero-copy is-active" data-carousel-copy aria-hidden="false">
+                        <span class="hero-badge">Web development · Digital products · Technical support</span>
+                        <h1>DeeCoder Technologies builds <em>digital tools for real-world work.</em></h1>
+                        <p>DeeCoder Technologies builds websites, web applications, e-commerce platforms, and educational systems shaped around the people who use them.</p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary">Explore selected work <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                            <a href="#contact" class="btn btn-ghost">Discuss a project</a>
+                            <a href="https://wa.me/2348075346224" target="_blank" rel="noopener" class="btn btn-wa"><i class="ri-whatsapp-line"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="hero-copy" data-carousel-copy aria-hidden="true" inert>
+                        <span class="hero-badge">Learn · Practice · Build · Grow</span>
+                        <h1>DeeCoder <em>DevMastery</em></h1>
+                        <p>Learn, practice, build, and grow with a modern online learning platform for practical technology skills.</p>
+                        <div class="hero-actions">
+                            <a href="https://deecoderdev.pythonanywhere.com/" class="btn btn-primary">Explore DeeCoder DevMastery <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

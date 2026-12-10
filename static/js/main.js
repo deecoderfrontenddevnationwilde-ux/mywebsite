@@ -27,6 +27,93 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Homepage hero brand carousel
+    const heroCarousel = document.querySelector('[data-hero-carousel]');
+    if (heroCarousel) {
+        const slides = Array.from(heroCarousel.querySelectorAll('[data-carousel-slide]'));
+        const indicators = Array.from(heroCarousel.querySelectorAll('[data-carousel-indicator]'));
+        const previousButton = heroCarousel.querySelector('[data-carousel-previous]');
+        const nextButton = heroCarousel.querySelector('[data-carousel-next]');
+        const heroSection = heroCarousel.closest('#home') || heroCarousel;
+        const copyPanels = Array.from(heroSection.querySelectorAll('[data-carousel-copy]'));
+
+        if (slides.length > 1 && indicators.length === slides.length && previousButton && nextButton) {
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let activeIndex = 0;
+            let rotationTimer;
+            let pointerOver = false;
+            let focusWithin = false;
+
+            const showSlide = index => {
+                activeIndex = (index + slides.length) % slides.length;
+                slides.forEach((slide, slideIndex) => {
+                    const isActive = slideIndex === activeIndex;
+                    slide.classList.toggle('is-active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                    indicators[slideIndex].classList.toggle('is-active', isActive);
+                    indicators[slideIndex].setAttribute('aria-pressed', String(isActive));
+                    if (copyPanels[slideIndex]) {
+                        copyPanels[slideIndex].classList.toggle('is-active', isActive);
+                        copyPanels[slideIndex].setAttribute('aria-hidden', String(!isActive));
+                        copyPanels[slideIndex].inert = !isActive;
+                    }
+                });
+            };
+
+            const updateRotation = () => {
+                window.clearInterval(rotationTimer);
+                if (!document.hidden && !pointerOver && !focusWithin && !reducedMotion.matches) {
+                    rotationTimer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+                }
+            };
+
+            previousButton.addEventListener('click', () => {
+                showSlide(activeIndex - 1);
+                updateRotation();
+            });
+            nextButton.addEventListener('click', () => {
+                showSlide(activeIndex + 1);
+                updateRotation();
+            });
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    showSlide(index);
+                    updateRotation();
+                });
+            });
+            heroCarousel.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    showSlide(activeIndex - 1);
+                    updateRotation();
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    showSlide(activeIndex + 1);
+                    updateRotation();
+                }
+            });
+            heroSection.addEventListener('mouseenter', () => {
+                pointerOver = true;
+                updateRotation();
+            });
+            heroSection.addEventListener('mouseleave', () => {
+                pointerOver = false;
+                updateRotation();
+            });
+            heroSection.addEventListener('focusin', () => {
+                focusWithin = true;
+                updateRotation();
+            });
+            heroSection.addEventListener('focusout', event => {
+                focusWithin = heroSection.contains(event.relatedTarget);
+                updateRotation();
+            });
+            document.addEventListener('visibilitychange', updateRotation);
+            reducedMotion.addEventListener('change', updateRotation);
+            updateRotation();
+        }
+    }
+
     // Scroll progress
     const progress = document.getElementById('scrollProgress');
     if (progress) {

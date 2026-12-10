@@ -151,7 +151,7 @@ class SearchEngineOptimizationTests(unittest.TestCase):
             "DeeCoder Technologies builds digital tools for real-world work.",
         )
         self.assertIn(
-            "DeeCoder Technologies logo",
+            "DeeCoder Technologies brand banner",
             [image.get("alt") for image in soup.find_all("img")],
         )
 
@@ -170,6 +170,41 @@ class SearchEngineOptimizationTests(unittest.TestCase):
                         len(page_soup.find_all("script", type="application/ld+json")),
                         1,
                     )
+
+    def test_homepage_hero_brand_carousel_uses_both_banners_and_manual_controls(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.data, "html.parser")
+        carousel = soup.select_one("[data-hero-carousel]")
+        slides = carousel.select("[data-carousel-slide]")
+        indicators = carousel.select("[data-carousel-indicator]")
+
+        self.assertEqual(len(slides), 2)
+        self.assertEqual(carousel.parent, soup.select_one("#home"))
+        self.assertIsNone(carousel.find_parent(".hero-grid"))
+        self.assertIn(
+            "/static/images/DeeCoder_technologies.png",
+            slides[0].img["src"],
+        )
+        self.assertTrue(slides[0].img["alt"].startswith("DeeCoder Technologies"))
+        self.assertIn(
+            "/static/images/DeeCoder%20Academy.png",
+            slides[1].img["src"],
+        )
+        self.assertTrue(slides[1].img["alt"].startswith("DeeCoder Academy"))
+        self.assertEqual(len(indicators), 2)
+        self.assertIsNotNone(carousel.select_one("[data-carousel-previous]"))
+        self.assertIsNotNone(carousel.select_one("[data-carousel-next]"))
+        self.assertEqual(slides[0]["aria-hidden"], "false")
+        self.assertEqual(slides[1]["aria-hidden"], "true")
+        company_copy, academy_copy = soup.select("#home [data-carousel-copy]")
+        self.assertIn("DeeCoder DevMastery", academy_copy.h1.get_text(" ", strip=True))
+        self.assertEqual(
+            academy_copy.select_one(".hero-actions a")["href"],
+            "https://deecoderdev.pythonanywhere.com/",
+        )
+        self.assertEqual(academy_copy["aria-hidden"], "true")
+        self.assertIn("Explore selected work", company_copy.get_text(" ", strip=True))
 
     def test_robots_txt_excludes_nonpublic_paths(self):
         response = self.client.get("/robots.txt")
