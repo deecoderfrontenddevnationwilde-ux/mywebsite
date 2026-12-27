@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ company_name }} | Official Website{% endblock %}</title>
+    <meta name="description" content="{% block description %}DeeCoder Technologies builds web applications, responsive interfaces, and software solutions with a focus on secure, reliable digital experiences.{% endblock %}">
+    {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+    {% if request.endpoint == 'public.unsubscribe' %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    <meta property="og:site_name" content="DeeCoder Technologies">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ self.title()|striptags|trim }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ self.description()|striptags|trim }}{% endblock %}">
+    {% if canonical_url %}<meta property="og:url" content="{{ canonical_url }}">{% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ self.og_title()|striptags|trim }}">
+    <meta name="twitter:description" content="{{ self.og_description()|striptags|trim }}">
+    {% if seo_site_url %}
+    <meta property="og:image" content="{% block og_image %}{{ seo_site_url }}{{ url_for('static', filename='images/g6jYI.jpg') }}{% endblock %}">
+    <meta property="og:image:alt" content="{% block og_image_alt %}DeeCoder Technologies{% endblock %}">
+    <meta name="twitter:image" content="{{ self.og_image() }}">
+    {% endif %}
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/newadd.css', v='20261209-remove-horizontal-overflow') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-extra.css', v='20261016-responsive-layout-2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v='20261210-hero-carousel-3') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site-motion.css', v='20261209-motion-overflow-fix') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/design-refresh.css', v='20261227-premium-site-refresh-12') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/DeeCoder_technologies_favicon.png') }}">
+    {% block structured_data %}{% endblock %}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-messages" id="flashMessages">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <nav class="nav" aria-label="Main navigation">
+        <a href="{{ url_for('public.home') }}" class="nav-brand">
+            <img src="{{ url_for('static', filename='images/DeeCoder_technologies_favicon.png') }}" alt="DeeCoder Technologies">
+            <span class="brand-name">Dee<span>Coder</span> Technologies</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('public.home') }}#home">Home</a></li>
+            <li><a href="{{ url_for('public.home') }}#services">Services</a></li>
+            <li><a href="{{ url_for('public.about') }}">About</a></li>
+            <li><a href="{{ url_for('public.projects_list') }}">Projects</a></li>
+            <li><a href="{{ url_for('public.news_list') }}">News</a></li>
+            <li><a href="{{ url_for('public.products_list') }}">Products</a></li>
+            <li><a href="{{ url_for('public.video_list') }}">Video Previews</a></li>
+            <li><a href="{{ url_for('public.home') }}#pricing">Pricing</a></li>
+            <li><a href="{{ url_for('public.contact') }}" class="nav-cta">Contact</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Dee<span>Coder</span> Technologies</h3>
+                    <p>Websites, software solutions, educational platforms, and e-commerce systems for businesses, schools, and individuals.</p>
+                    <address class="footer-contact">
+                        <a href="mailto:deecodertechnologiesworldwide@gmail.com">deecodertechnologiesworldwide@gmail.com</a>
+                        <a href="tel:+2348075346224">Phone · +234 807 534 6224</a>
+                    </address>
+                    <div class="socials">
+                        <a href="https://www.linkedin.com/in/deecoder-technologies-814a2b416/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+                        <a href="https://www.youtube.com/channel/UCCsSVbvFZHgm5Frk14W6IVA/about" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ri-youtube-fill"></i></a>
+                        <a href="https://www.instagram.com/deecodertechnologies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                        <a href="https://www.tiktok.com/@deecodertechnologies" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="ri-tiktok-fill"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="{{ url_for('public.about') }}">About</a></li>
+                        <li><a href="{{ url_for('public.projects_list') }}">Projects</a></li>
+                        <li><a href="{{ url_for('public.news_list') }}">News</a></li>
+                        <li><a href="{{ url_for('public.products_list') }}">Products</a></li>
+                        <li><a href="{{ url_for('public.video_list') }}">Video Previews</a></li>
+                        <li><a href="{{ url_for('public.home') }}#pricing">Pricing</a></li>
+                        <li><a href="{{ url_for('public.contact') }}">Contact</a></li>
+                        <li><a href="{{ url_for('public.terms') }}">Terms of Service</a></li>
+                        <li><a href="{{ url_for('public.privacy') }}">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="{{ url_for('public.service_detail', service_slug='website-development') }}">Website Development</a></li>
+                        <li><a href="{{ url_for('public.service_detail', service_slug='custom-software-development') }}">Custom Software</a></li>
+                        <li><a href="{{ url_for('public.service_detail', service_slug='ecommerce-development') }}">E-Commerce Development</a></li>
+                        <li><a href="{{ url_for('public.service_detail', service_slug='school-websites-portals') }}">School Websites &amp; Portals</a></li>
+                        <li><a href="{{ url_for('public.service_detail', service_slug='website-maintenance-support') }}">Website Maintenance &amp; Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay in touch</h4>
+                    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.5rem">Occasional tips on front-end and design, plus news &amp; product updates. No spam.</p>
+                    <form class="newsletter" id="newsletterForm">
+                        <input type="email" name="email" id="newsletterEmail" placeholder="Your email" aria-label="Email for newsletter" required>
+                        <button type="submit">Join</button>
+                    </form>
+                    <div class="form-feedback" id="newsletterFeedback"></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;2023 - 2026 DeeCoder Technologies. Built with care · All rights reserved. | CAC Registration No.: RC - 10089533</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+    <script src="{{ url_for('static', filename='js/main.js', v='20261227-article-reader-1') }}"></script>
+    <script src="{{ url_for('static', filename='js/site-motion.js', v='20261209-site-motion-9') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

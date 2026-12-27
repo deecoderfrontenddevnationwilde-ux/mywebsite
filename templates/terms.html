@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service | {{ company_name }}{% endblock %}
+{% block description %}Terms for using the DeeCoder Technologies website, its content, and contact and newsletter features.{% endblock %}
+{% block content %}
+<main class="legal-page">
+    <div class="container">
+        <header class="legal-heading">
+            <span class="hero-badge">Website policies</span>
+            <h1>Terms of <em>Service</em></h1>
+            <p class="legal-updated">Last updated: December 27, 2026</p>
+        </header>
+
+        <article class="legal-content">
+            <p>These Terms of Service apply to your use of this website, operated by DeeCoder Digital Technologies Limited, trading as DeeCoder Technologies. The website provides information about DeeCoder Digital Technologies Limited’s work, services, products, news, and contact options. By using the website, you agree to these terms. If you do not agree, do not use it.</p>
+
+            <section>
+                <h2>1. Using the website</h2>
+                <p>You may use the website for lawful purposes. You must not interfere with its operation or security, attempt unauthorized access, introduce malicious code, submit unlawful or misleading material, send spam, or infringe another person’s rights.</p>
+            </section>
+
+            <section>
+                <h2>2. Services and products</h2>
+                <p>Website descriptions, prices, availability, and other information are provided for general information and may change. The website does not accept orders or payments. Sending an enquiry does not create a service or purchase contract. Any project, service, or product arrangement is subject to separate terms agreed with you in writing.</p>
+            </section>
+
+            <section>
+                <h2>3. Information you submit</h2>
+                <p>Please provide information you are entitled to share when using DeeCoder Digital Technologies Limited’s contact form or newsletter sign-up. Do not send sensitive personal information unless it is necessary for your enquiry. DeeCoder Digital Technologies Limited’s handling of personal information is described in the <a href="{{ url_for('public.privacy') }}">Privacy Policy</a>.</p>
+            </section>
+
+            <section>
+                <h2>4. Website content and intellectual property</h2>
+                <p>Unless a page says otherwise, website content is owned by DeeCoder Digital Technologies Limited or used with permission and is protected by applicable law. You may view it for personal or business-information purposes. You may not republish, distribute, modify, or commercially exploit it without permission, except where the law allows.</p>
+                <p>Third-party names, marks, and materials belong to their respective owners. If you believe material on this website infringes your rights, contact DeeCoder Digital Technologies Limited with enough information to identify and review it.</p>
+            </section>
+
+            <section>
+                <h2>5. External services and links</h2>
+                <p>The website links to third-party websites and loads some fonts and icons from third-party providers. Those services are operated independently and may have their own terms and privacy practices. DeeCoder Digital Technologies Limited does not control or endorse third-party content, services, or products. Review the applicable third-party terms before using them.</p>
+            </section>
+
+            <section>
+                <h2>6. Availability and disclaimers</h2>
+                <p>DeeCoder Digital Technologies Limited may update, suspend, or discontinue website features, including for maintenance or security. DeeCoder Digital Technologies Limited aims to keep information useful and current but does not guarantee that the website will always be available, error-free, or complete. To the extent permitted by law, the website is provided “as is” and “as available.”</p>
+            </section>
+
+            <section>
+                <h2>7. Liability</h2>
+                <p>Nothing in these terms excludes or limits a right, remedy, or liability that cannot lawfully be excluded or limited. Subject to that, DeeCoder Digital Technologies Limited is not liable for indirect or consequential loss arising from use of, or inability to use, the website.</p>
+            </section>
+
+            <section>
+                <h2>8. Changes to these terms</h2>
+                <p>DeeCoder Digital Technologies Limited may revise these terms by publishing an updated version on this page. The “Last updated” date shows when the current version was posted. The revised terms apply from that date, subject to any rights that cannot be changed by posting a notice.</p>
+            </section>
+
+            <section>
+                <h2>9. Governing law</h2>
+                <p>These terms are governed by the laws of Nigeria, subject to any mandatory consumer protections or other rights that apply to you.</p>
+            </section>
+
+            <section>
+                <h2>10. Contact</h2>
+                <p>For questions about these terms, contact DeeCoder Digital Technologies Limited at <a href="mailto:deecodertechnologiesworldwide@gmail.com">deecodertechnologiesworldwide@gmail.com</a>, use the <a href="{{ url_for('public.contact') }}">contact page</a>, or message DeeCoder Digital Technologies Limited on <a href="https://wa.me/2348075346224" target="_blank" rel="noopener noreferrer">WhatsApp at +234 807 534 6224</a>. The published location is Lagos, Nigeria.</p>
+            </section>
+        </article>
+    </div>
+</main>
+{% endblock %}

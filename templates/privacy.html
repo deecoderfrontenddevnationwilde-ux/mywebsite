@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | {{ company_name }}{% endblock %}
+{% block description %}How DeeCoder Digital Technologies Limited handles information submitted through the DeeCoder Technologies website.{% endblock %}
+{% block content %}
+<main class="legal-page">
+    <div class="container">
+        <header class="legal-heading">
+            <span class="hero-badge">Website policies</span>
+            <h1>Privacy <em>Policy</em></h1>
+            <p class="legal-updated">Last updated: December 27, 2026</p>
+        </header>
+
+        <article class="legal-content">
+            <p>This Privacy Policy explains how DeeCoder Digital Technologies Limited, trading as DeeCoder Technologies, handles personal information when you visit or use this website. The published location is Lagos, Nigeria.</p>
+
+            <section>
+                <h2>1. Information collected</h2>
+                <ul>
+                    <li><strong>Contact enquiries:</strong> your name, email address, optional phone number, subject, and message.</li>
+                    <li><strong>Newsletter:</strong> your email address, subscription status, and subscription or unsubscribe timestamps. An unsubscribe token is stored to operate the unsubscribe link.</li>
+                    <li><strong>Abuse prevention:</strong> the contact form stores a keyed, non-reversible digest derived from the request IP address to apply a rate limit. The application does not store the raw IP address in the contact record. The hosting provider may separately process connection details in operational or security logs.</li>
+                    <li><strong>Technical data:</strong> DeeCoder Digital Technologies Limited’s hosting and service providers may process connection information such as IP address, browser details, request time, and requested pages as needed to deliver and secure their services.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>2. How information is used</h2>
+                <p>DeeCoder Digital Technologies Limited uses submitted information to respond to enquiries, send contact-form confirmations and team notifications, manage newsletter subscriptions and unsubscribe requests, prevent abuse, operate and secure the website, and meet applicable legal obligations. Newsletter emails are sent to addresses submitted through the newsletter sign-up form; each newsletter email includes an unsubscribe link.</p>
+            </section>
+
+            <section>
+                <h2>3. How information is shared</h2>
+                <p>DeeCoder Digital Technologies Limited’s application is hosted on PythonAnywhere, and submitted records are stored in the website’s configured database. Gmail SMTP is used to send contact and newsletter emails; Google may process the email addresses and message content needed to deliver those emails. Access to stored contact and subscriber records is limited to authorized website administrators.</p>
+                <p>Pages request fonts from Google Fonts and icons from the jsDelivr CDN. When those resources are requested, the providers may receive connection information such as your IP address and browser request metadata. Links to social networks and other external sites take you to services that operate independently; their privacy practices apply when you use those services.</p>
+                <p>The current website does not integrate advertising, analytics, advertising pixels, or behavioral-tracking tools.</p>
+            </section>
+
+            <section>
+                <h2>4. Cookies and session data</h2>
+                <p>The website uses an essential session cookie to support session and security functions, including the contact form’s CSRF protection and administrator sign-in. The current website does not use advertising or analytics cookies. You can control cookies through your browser settings; blocking essential cookies may prevent some functions from working.</p>
+            </section>
+
+            <section>
+                <h2>5. How long information is kept</h2>
+                <p>Contact messages and related message activity are kept in the website database until an administrator permanently deletes them. Archiving or moving a message to Trash does not permanently delete it. Newsletter records, including an unsubscribe status, are kept until an administrator deletes them; unsubscribing stops newsletter emails but does not itself erase the record. Email copies and hosting logs may remain with the relevant service provider under that provider’s retention practices.</p>
+            </section>
+
+            <section>
+                <h2>6. International processing</h2>
+                <p>DeeCoder Digital Technologies Limited operates from Lagos, Nigeria. PythonAnywhere, Google, and jsDelivr may process information in locations outside Nigeria, depending on their service and account configuration. Where applicable, such processing is subject to the data-protection requirements that apply to DeeCoder Digital Technologies Limited and the relevant service.</p>
+            </section>
+
+            <section>
+                <h2>7. Your choices and privacy requests</h2>
+                <p>You can unsubscribe from the newsletter using the link in any newsletter email. Subject to applicable law, you may also request access to, correction of, or deletion of personal information held by DeeCoder Digital Technologies Limited, or object to or ask DeeCoder Digital Technologies Limited to restrict certain processing. Contact DeeCoder Digital Technologies Limited using the details below. DeeCoder Digital Technologies Limited may need to verify your identity and may retain information where the law permits or requires it.</p>
+            </section>
+
+            <section>
+                <h2>8. Security</h2>
+                <p>DeeCoder Digital Technologies Limited uses access controls and other measures intended to protect information. No website, transmission, or storage system can be guaranteed completely secure.</p>
+            </section>
+
+            <section>
+                <h2>9. Children</h2>
+                <p>This website is not intended to collect personal information from children. If you believe a child has submitted personal information to DeeCoder Digital Technologies Limited, contact DeeCoder Digital Technologies Limited so the request can be reviewed.</p>
+            </section>
+
+            <section>
+                <h2>10. Changes to this policy</h2>
+                <p>DeeCoder Digital Technologies Limited may update this policy when the website or information practices change. DeeCoder Digital Technologies Limited will publish the updated version and revise the “Last updated” date above.</p>
+            </section>
+
+            <section>
+                <h2>11. Contact</h2>
+                <p>For privacy questions or requests, contact DeeCoder Digital Technologies Limited at <a href="mailto:deecodertechnologiesworldwide@gmail.com">deecodertechnologiesworldwide@gmail.com</a>, use the <a href="{{ url_for('public.contact') }}">contact page</a>, or message DeeCoder Digital Technologies Limited on <a href="https://wa.me/2348075346224" target="_blank" rel="noopener noreferrer">WhatsApp at +234 807 534 6224</a>.</p>
+            </section>
+        </article>
+    </div>
+</main>
+{% endblock %}

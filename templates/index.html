@@ -1,0 +1,653 @@
+{% extends "base.html" %}
+{% block title %}Software Development Company in Nigeria | DeeCoder Technologies{% endblock %}
+{% block description %}DeeCoder Technologies builds websites, web apps, e-commerce stores and custom software for clients across Nigeria. Remote delivery depends on project scope.{% endblock %}
+{% block structured_data %}
+{% if organization_schema %}<script type="application/ld+json">{{ organization_schema|tojson }}</script>{% endif %}
+{% if website_schema %}<script type="application/ld+json">{{ website_schema|tojson }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-carousel hero-background-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="DeeCoder brand banners">
+            <div class="hero-carousel-slides" aria-live="off">
+                <figure class="hero-carousel-slide is-active" data-carousel-slide aria-hidden="false">
+                    <img src="{{ url_for('static', filename='images/DeeCoder_technologies.png') }}" alt="DeeCoder Technologies brand banner" loading="eager" fetchpriority="high" decoding="async">
+                </figure>
+                <figure class="hero-carousel-slide" data-carousel-slide aria-hidden="true">
+                    <img src="{{ url_for('static', filename='images/DeeCoder Academy.png') }}" alt="DeeCoder Academy DevMastery learning platform banner" loading="eager" decoding="async">
+                </figure>
+            </div>
+            <div class="hero-carousel-controls">
+                <button class="hero-carousel-arrow" type="button" data-carousel-previous aria-label="Previous banner">
+                    <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+                </button>
+                <div class="hero-carousel-indicators" role="group" aria-label="Choose a brand banner">
+                    <button class="hero-carousel-indicator is-active" type="button" data-carousel-indicator aria-label="Show DeeCoder Technologies banner" aria-pressed="true"></button>
+                    <button class="hero-carousel-indicator" type="button" data-carousel-indicator aria-label="Show DeeCoder Academy banner" aria-pressed="false"></button>
+                </div>
+                <button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Next banner">
+                    <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-grid hero-background-content">
+                <div class="hero-copy-stack">
+                    <div class="hero-copy is-active" data-carousel-copy aria-hidden="false">
+                        <span class="hero-badge">Web development · Digital products · Technical support</span>
+                        <h1>Turning Ideas Into <em>Powerful Digital Solutions.</em></h1>
+                        <p>DeeCoder Technologies is a software and website development company in Nigeria, building professional websites, custom software, web applications and e-commerce platforms for customers nationwide.</p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary">Explore Our Work <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                            <a href="#contact" class="btn btn-ghost">Start a Project</a>
+                        </div>
+                    </div>
+                    <div class="hero-copy" data-carousel-copy aria-hidden="true" inert>
+                        <span class="hero-badge">Learn · Practice · Build · Grow</span>
+                        <h1>DeeCoder <em>DevMastery</em></h1>
+                        <p>Learn, practice, build, and grow with a modern online learning platform for practical technology skills.</p>
+                        <div class="hero-actions">
+                            <a href="https://deecoderdev.pythonanywhere.com/" class="btn btn-primary">Explore DeeCoder DevMastery <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="trust-item"><i class="ri-shield-check-line"></i> Clean, maintainable code</div>
+        <div class="trust-item"><i class="ri-smartphone-line"></i> Fully responsive design</div>
+        <div class="trust-item"><i class="ri-time-line"></i> Fast turnaround</div>
+        <div class="trust-item"><i class="ri-chat-1-line"></i> Free consultation</div>
+        <div class="trust-item"><i class="ri-code-box-line"></i> Code reviews available</div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <div class="section-head">
+                <h2>Services for your <span>next step.</span></h2>
+                <p>Practical development and technical services, scoped to the needs of each project.</p>
+            </div>
+            <div class="services-grid">
+                {% for offer in service_offers %}
+                <article class="service-card reveal"{% if loop.index > 6 %} hidden{% endif %}>
+                    <div class="icon"><i class="{{ offer.icon or 'ri-sparkling-line' }}"></i></div>
+                    <h3>{{ offer.title }}</h3>
+                    <p>{{ offer.description }}</p>
+                    {% if offer.link_url %}<a href="{{ offer.link_url }}" class="btn btn-ghost" style="margin-top:0.75rem;display:inline-block;"{% if offer.link_url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ offer.link_label or 'Learn more' }} →</a>{% endif %}
+                </article>
+                {% endfor %}
+            </div>
+            <nav class="service-page-links" aria-label="Detailed service pages">
+                {% for slug, service in service_pages.items() %}
+                <a class="btn btn-ghost" href="{{ url_for('public.service_detail', service_slug=slug) }}">{{ service["name"] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                {% endfor %}
+            </nav>
+            <div class="service-coverage-note">
+                <h3>Serving clients throughout Nigeria</h3>
+                <p>We work with individuals, businesses, schools and organizations across the country, including customers in Lagos, Abuja, Port Harcourt, Ibadan, Enugu, Benin City, Kano, Owerri and other states and cities. These are examples of our service coverage, not separate office locations.</p>
+                <p>For digital projects that can be delivered and supported online, customers outside Nigeria are welcome to enquire. International availability depends on the service, project scope and support requirements.</p>
+            </div>
+            {% if service_offers|length > 6 %}
+            <div class="services-toggle-wrap">
+                <button type="button" class="btn btn-ghost" id="servicesToggle" aria-expanded="false">Show More</button>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>About <span>DeeCoder</span></h2>
+                <p>Technology shaped by the needs of the people and organisations using it.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>Who We Are</h3>
+                    <h2>Useful software, thoughtfully delivered.</h2>
+                    <p>DeeCoder Technologies works with businesses, schools, entrepreneurs, and individuals on websites and digital products that support their day-to-day goals.</p>
+                    <p>We bring together interface design, software development, and technical support, with project scope and delivery agreed with each client.</p>
+                    <a href="{{ url_for('public.about') }}" class="btn btn-ghost" style="margin-top:0.5rem">More about the company</a>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box reveal">
+                        <h4>Websites</h4>
+                        <p>Business and organisation sites</p>
+                    </div>
+                    <div class="stat-box reveal">
+                        <h4>Platforms</h4>
+                        <p>Educational and digital services</p>
+                    </div>
+                    <div class="stat-box reveal">
+                        <h4>Products</h4>
+                        <p>Digital tools and e-commerce</p>
+                    </div>
+                    <div class="stat-box reveal">
+                        <h4>Remote</h4>
+                        <p>Working with clients online</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEHIND THE CODE -->
+    <section id="behind">
+        <div class="container">
+            <div class="section-head">
+                <h2>Behind the <span>Code</span></h2>
+                <p>A considered process from the first conversation through delivery.</p>
+            </div>
+            <div class="bio-card reveal">
+                <p>DeeCoder Technologies was founded by Donatus Chukwu Paul to make practical digital solutions available to businesses, schools, and individuals.</p>
+                <p>Projects begin with understanding the goal and audience, then move through design, development, review, and an agreed handover.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section id="mission">
+        <div class="container">
+            <div class="section-head">
+                <h2>Mission &amp; <span>vision</span></h2>
+                <p>The principles behind the products and services we provide.</p>
+            </div>
+            <div class="mv-grid">
+                <div class="mv-card reveal">
+                    <span class="mv-icon" aria-hidden="true"><i class="ri-focus-3-line"></i></span>
+                    <h3>Mission Statement</h3>
+                    <p class="tag">Make technology useful.</p>
+                    <p>Our mission is to deliver practical digital solutions that help businesses, educational institutions, entrepreneurs, and individuals use technology to work more effectively and grow their online presence.</p>
+                </div>
+                <div class="mv-card reveal">
+                    <span class="mv-icon" aria-hidden="true"><i class="ri-eye-line"></i></span>
+                    <h3>Vision Statement</h3>
+                    <p class="tag">Build a trusted digital technology practice.</p>
+                    <p>Our vision is to build a respected digital technology brand known for useful solutions, professional service, continuous learning, and responsible business practices.</p>
+                </div>
+            </div>
+            <div class="section-head" style="margin-bottom:2rem">
+                <h2>How we <span>work</span></h2>
+                <p>Principles that guide communication, design, and delivery.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <span class="emoji" aria-hidden="true"><i class="ri-shield-check-line"></i></span>
+                    <h4>Responsible practice</h4>
+                    <p>We consider security and privacy as part of the project, within its agreed scope.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="emoji" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
+                    <h4>Careful engineering</h4>
+                    <p>We aim for clear interfaces, maintainable code, and performance appropriate to the product.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="emoji" aria-hidden="true"><i class="ri-search-eye-line"></i></span>
+                    <h4>Thoughtful review</h4>
+                    <p>We review requirements and implementation to identify issues early and make informed trade-offs.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="emoji" aria-hidden="true"><i class="ri-chat-3-line"></i></span>
+                    <h4>Clear communication</h4>
+                    <p>We explain scope, decisions, and next steps in plain language throughout the engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Core <span>capabilities</span></h2>
+                <p>What we deliver across software engineering and security.</p>
+            </div>
+            <div style="overflow-x:auto" class="reveal">
+                <table class="cap-table">
+                    <thead>
+                        <tr><th>Service Area</th><th>What We Deliver</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Custom Software Development</td>
+                            <td>High-performance web applications, responsive user interfaces, APIs, and scalable backend architecture.</td>
+                        </tr>
+                        <tr>
+                            <td>Application & Network Security</td>
+                            <td>Penetration testing, vulnerability assessments, secure code audits, and server hardening.</td>
+                        </tr>
+                        <tr>
+                            <td>DevSecOps Integration</td>
+                            <td>Embedding security tools directly into the development pipeline for continuous protection and deployment.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-head">
+                <h2>Tools &amp; <span>technologies</span></h2>
+                <p>Technologies and methods used across design and development work.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-cat reveal">
+                    <h3><i class="ri-code-s-slash-line"></i> Languages</h3>
+                    <ul class="skill-list"><li>HTML5</li><li>CSS3 and interface animation</li><li>JavaScript</li></ul>
+                </div>
+                <div class="skill-cat reveal">
+                    <h3><i class="ri-layout-line"></i> Design & UX</h3>
+                    <ul class="skill-list"><li>Responsive layouts</li><li>User interface design</li><li>Accessibility</li></ul>
+                </div>
+                <div class="skill-cat reveal">
+                    <h3><i class="ri-tools-line"></i> Tools & Workflow</h3>
+                    <ul class="skill-list"><li>Git and GitHub</li><li>Figma and design handoff</li><li>Performance and SEO fundamentals</li></ul>
+                </div>
+            </div>
+            <div class="tech-strip">
+                <div class="tech-chip"><i class="ri-html5-fill"></i> HTML5</div>
+                <div class="tech-chip"><i class="ri-css3-fill"></i> CSS3</div>
+                <div class="tech-chip"><i class="ri-javascript-fill"></i> JavaScript</div>
+                <div class="tech-chip"><i class="ri-reactjs-line"></i> React</div>
+                <div class="tech-chip"><i class="ri-git-branch-line"></i> Git</div>
+                <div class="tech-chip"><i class="ri-figma-line"></i> Figma</div>
+                <div class="tech-chip"><i class="ri-smartphone-line"></i> Responsive</div>
+                <div class="tech-chip"><i class="ri-accessibility-line"></i> A11y</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>How We <span>Work</span></h2>
+                <p>A simple, transparent process so you always know what’s next.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card reveal">
+                    <h3>Discover</h3>
+                    <p>We talk about your goals, audience, and must-haves so the build matches what you actually need.</p>
+                </div>
+                <div class="process-card reveal">
+                    <h3>Design & Plan</h3>
+                    <p>Layout, structure, and visual direction are agreed before heavy coding — fewer surprises later.</p>
+                </div>
+                <div class="process-card reveal">
+                    <h3>Build & Iterate</h3>
+                    <p>I develop in stages, share previews, and refine based on your feedback until it feels right.</p>
+                </div>
+                <div class="process-card reveal">
+                    <h3>Launch & Support</h3>
+                    <p>Deploy, hand over clear notes, and stay available for tweaks and questions after go-live.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-head">
+                <h2>Selected <span>projects</span></h2>
+                <p>Explore work published by DeeCoder Technologies.</p>
+            </div>
+            <div class="projects-grid">
+                {% for project in featured_projects %}
+                <article class="project-card reveal">
+                    {% if project.image and project.image.startswith('static:') %}<img src="{{ url_for('static', filename=project.image[7:]) }}" alt="{{ project.title }}" loading="lazy" decoding="async">{% elif project.image %}<img src="{{ url_for('public.uploaded_file', filename=project.image) }}" alt="{{ project.title }}" loading="lazy" decoding="async">{% else %}<img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ project.title }}" loading="lazy" decoding="async">{% endif %}
+                    <div class="project-body">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.short_description }}</p>
+                        <div class="project-tags">
+                            {% if project.category %}<span>{{ project.category }}</span>{% endif %}
+                            {% if project.project_url %}<a href="{{ project.project_url }}" target="_blank" rel="noopener">Live project →</a>{% endif %}
+                            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub →</a>{% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <div class="listing-actions">
+                <a href="{{ url_for('public.projects_list') }}" class="btn btn-primary">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Project <span>pricing</span></h2>
+                <p>Starting prices and package details are shown below; larger scopes are quoted after a project discussion.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card reveal">
+                    <h3>Starter</h3>
+                    <p class="desc">Perfect for a personal or small business presence online.</p>
+                    <div class="price-amount">$149 <span>starting</span></div>
+                    <ul class="price-features">
+                        <li><i class="ri-check-line"></i> 1–3 page website</li>
+                        <li><i class="ri-check-line"></i> Mobile-responsive design</li>
+                        <li><i class="ri-check-line"></i> Contact form</li>
+                        <li><i class="ri-check-line"></i> Basic SEO setup</li>
+                        <li><i class="ri-check-line"></i> 1 revision round</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-ghost">Get Started</a>
+                </div>
+                <div class="price-card featured reveal">
+                    <h3>Professional</h3>
+                    <p class="desc">For brands that need a fuller site with polish and interaction.</p>
+                    <div class="price-amount">$399 <span>starting</span></div>
+                    <ul class="price-features">
+                        <li><i class="ri-check-line"></i> Up to 6–8 pages</li>
+                        <li><i class="ri-check-line"></i> Custom animations & UI</li>
+                        <li><i class="ri-check-line"></i> Project / portfolio sections</li>
+                        <li><i class="ri-check-line"></i> Performance optimization</li>
+                        <li><i class="ri-check-line"></i> 2 revision rounds</li>
+                        <li><i class="ri-check-line"></i> 14 days post-launch support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Choose Professional</a>
+                </div>
+                <div class="price-card reveal">
+                    <h3>Custom / Review</h3>
+                    <p class="desc">E-commerce, complex UIs, or a detailed code review.</p>
+                    <div class="price-amount">Custom</div>
+                    <ul class="price-features">
+                        <li><i class="ri-check-line"></i> E-commerce or app-style UI</li>
+                        <li><i class="ri-check-line"></i> Full code review package</li>
+                        <li><i class="ri-check-line"></i> Ongoing support options</li>
+                        <li><i class="ri-check-line"></i> Priority communication</li>
+                        <li><i class="ri-check-line"></i> Tailored timeline</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-ghost">Request a Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS (dynamic) -->
+    <section id="latest-news">
+        <div class="container">
+            <div class="section-head">
+                <h2>Latest <span>news</span></h2>
+                <p>Updates and articles published by DeeCoder Technologies.</p>
+            </div>
+            {% if latest_news %}
+            <div class="projects-grid">
+                {% for article in latest_news %}
+                <article class="project-card reveal">
+                    {% if article.featured_image %}
+                    <img src="{{ url_for('public.uploaded_file', filename=article.featured_image) }}" alt="{{ article.title }}" loading="lazy" decoding="async">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ article.title }}" loading="lazy" decoding="async">
+                    {% endif %}
+                    <div class="project-body">
+                        <h3>{{ article.title }}</h3>
+                        <p>{{ article.summary }}</p>
+                        <div class="project-tags">
+                            <a href="{{ url_for('public.news_detail', slug=article.slug) }}" class="btn btn-ghost" style="margin-top:0.75rem;display:inline-block;">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">No news articles published yet. Check back soon!</div>
+            {% endif %}
+            <div class="listing-actions">
+                <a href="{{ url_for('public.news_list') }}" class="btn btn-primary">View All News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS (dynamic) -->
+    <section id="featured-products" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Featured <span>products</span></h2>
+                <p>A look at what we currently offer.</p>
+            </div>
+            {% if featured_products %}
+            <div class="projects-grid">
+                {% for product in featured_products %}
+                <article class="project-card reveal">
+                    {% if product.featured %}<span class="card-badge">Featured</span>{% endif %}
+                    {% if product.image %}
+                    <img src="{{ url_for('public.uploaded_file', filename=product.image) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='images/g6jYI.jpg') }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+                    {% endif %}
+                    <div class="project-body">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.short_description or product.description }}</p>
+                        {% if product.price %}<div class="card-price">${{ '%.2f'|format(product.price) }}</div>{% endif %}
+                        <div class="project-tags">
+                            <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="btn btn-ghost" style="margin-top:0.75rem;display:inline-block;">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">No products published yet. Check back soon!</div>
+            {% endif %}
+            <div class="listing-actions">
+                <a href="{{ url_for('public.products_list') }}" class="btn btn-primary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT VIDEO PREVIEWS (dynamic) -->
+    <section id="product-videos">
+        <div class="container">
+            <div class="section-head">
+                <h2>Product <span>video previews</span></h2>
+                <p>Watch a closer look at products available from DeeCoder Technologies.</p>
+            </div>
+            {% if product_videos %}
+            <div class="projects-grid product-video-grid">
+                {% for video in product_videos %}
+                <article class="product-video-card reveal">
+                    <div class="product-video-player" data-video-player>
+                        {% if video.thumbnail_path %}
+                        <video id="product-video-{{ video.id }}" playsinline preload="metadata" poster="{{ url_for('public.uploaded_file', filename=video.thumbnail_path) }}" aria-label="{{ video.title }}" tabindex="0">
+                        {% else %}
+                        <video id="product-video-{{ video.id }}" playsinline preload="metadata" aria-label="{{ video.title }}" tabindex="0">
+                        {% endif %}
+                            <source src="{{ url_for('public.uploaded_file', filename=video.video_path) }}" type="{{ 'video/webm' if video.video_path.endswith('.webm') else 'video/mp4' }}">
+                            Your browser does not support HTML5 video.
+                        </video>
+                        <button class="product-video-overlay-play" type="button" data-video-play aria-label="Play {{ video.title }}" aria-controls="product-video-{{ video.id }}">
+                            <i class="ri-play-fill" aria-hidden="true"></i>
+                        </button>
+                        <div class="product-video-controls" role="group" aria-label="Video controls for {{ video.title }}">
+                            <button class="product-video-control" type="button" data-video-play aria-label="Play {{ video.title }}" aria-controls="product-video-{{ video.id }}">
+                                <i class="ri-play-fill" aria-hidden="true"></i>
+                            </button>
+                            <div class="product-video-seek" data-video-seek role="slider" tabindex="0" aria-label="Seek {{ video.title }}" aria-controls="product-video-{{ video.id }}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00 of 0:00" aria-disabled="true">
+                                <span class="product-video-seek-rail" aria-hidden="true">
+                                    <span class="product-video-seek-played" data-video-played></span>
+                                    <span class="product-video-seek-handle"></span>
+                                </span>
+                            </div>
+                            <span class="product-video-time" data-video-time aria-live="off">0:00 / 0:00</span>
+                            <button class="product-video-control" type="button" data-video-mute aria-label="Mute {{ video.title }}" aria-pressed="false">
+                                <i class="ri-volume-up-line" aria-hidden="true"></i>
+                            </button>
+                            <div class="product-video-volume">
+                                <input type="range" min="0" max="1" value="1" step="0.05" data-video-volume aria-label="Volume for {{ video.title }}">
+                            </div>
+                            <button class="product-video-control" type="button" data-video-fullscreen aria-label="Enter fullscreen for {{ video.title }}">
+                                <i class="ri-fullscreen-line" aria-hidden="true"></i>
+                            </button>
+                            <span class="sr-only" data-video-status role="status"></span>
+                        </div>
+                    </div>
+                    <div class="product-video-copy">
+                        <h3>{{ video.title }}</h3>
+                        <p>{{ video.description }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">Product video previews will appear here when available.</div>
+            {% endif %}
+            <div class="listing-actions">
+                <a href="{{ url_for('public.video_list') }}" class="btn btn-primary">View All Videos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-head">
+                <h2>What the work <span>supports</span></h2>
+                <p>Verified areas of work, presented without unapproved customer testimonials.</p>
+            </div>
+            <div class="trust-grid">
+                <article class="trust-card">
+                    <span class="trust-card-icon" aria-hidden="true"><i class="ri-window-line"></i></span>
+                    <h3>Websites and applications</h3>
+                    <p>Web development and interface work for businesses, schools, and individuals.</p>
+                </article>
+                <article class="trust-card">
+                    <span class="trust-card-icon" aria-hidden="true"><i class="ri-shopping-bag-3-line"></i></span>
+                    <h3>Digital products</h3>
+                    <p>E-commerce, educational platforms, and software projects shaped to agreed requirements.</p>
+                </article>
+                <article class="trust-card">
+                    <span class="trust-card-icon" aria-hidden="true"><i class="ri-tools-line"></i></span>
+                    <h3>Technical support</h3>
+                    <p>Website improvements, troubleshooting, and code review within the project scope.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Frequently asked <span>questions</span></h2>
+                <p>Straight answers so you know what to expect.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How long does a typical project take?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">A simple landing page can be ready in about 2-4 weeks. Multi-page sites usually take 5-10 weeks depending on content and revisions. You’ll get a clear timeline after we discuss scope.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Do I need to provide designs?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">No. You can share examples you like, a logo, and brand colors — I’ll design the layout and UI. If you already have Figma or sketches, even better.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What do you use to build sites?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Mainly HTML, CSS, and JavaScript for fast, maintainable front-ends. React when the project benefits from it. Focus is always on performance, accessibility, and clean structure.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Can you review my existing code?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes. Code reviews cover structure, readability, performance, accessibility, and practical improvements — with written feedback you can act on.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do payments work?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Usually a deposit to start, then the balance on delivery or at agreed milestones. Details are confirmed before work begins so everything is clear.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Do you work with clients outside Nigeria?</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes — fully remote. Communication is mainly via email, WhatsApp, or video calls, whichever works best for you.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+        <div class="container">
+            <div class="cta-banner reveal">
+                <h2>Have a project in mind?</h2>
+                <p>Tell me what you’re building. Free, no-pressure chat — whether you need a full site, a redesign, or a code review.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Send a Message</a>
+                    <a href="https://wa.me/2348075346224" target="_blank" rel="noopener" class="btn btn-wa"><i class="ri-whatsapp-line"></i> Chat on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-head">
+                <h2>Let’s <span>Build</span> Something</h2>
+                <p>Share a short brief or just say hello — I usually reply within 24 hours.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Get in touch</h3>
+                    <p>Whether you have a clear brief or only a rough idea, I’m happy to talk through options and next steps.</p>
+                    <div class="contact-detail">
+                        <i class="ri-mail-line"></i>
+                        <span>deecodertechnologiesworldwide@gmail.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="ri-whatsapp-line"></i>
+                        <span>WhatsApp · +234 807 534 6224</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="ri-map-pin-line"></i>
+                        <span>Lagos, Nigeria · Available remotely</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="ri-time-line"></i>
+                        <span>Mon–Fri · Typical reply under 24h</span>
+                    </div>
+                </div>
+                {% set form_id = "homepage-contact-form" %}
+                {% include "contact_form.html" %}
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
