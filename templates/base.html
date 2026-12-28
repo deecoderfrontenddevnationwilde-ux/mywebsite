@@ -20,13 +20,18 @@
     <meta property="og:image:alt" content="{% block og_image_alt %}DeeCoder Technologies{% endblock %}">
     <meta name="twitter:image" content="{{ self.og_image() }}">
     {% endif %}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/newadd.css', v='20261209-remove-horizontal-overflow') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/newadd.css', v='20261228-font-link') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site-extra.css', v='20261016-responsive-layout-2') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v='20261210-hero-carousel-3') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site-motion.css', v='20261209-motion-overflow-fix') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/design-refresh.css', v='20261227-premium-site-refresh-12') }}">
-    <link rel="icon" href="{{ url_for('static', filename='images/DeeCoder_technologies_favicon.png') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/deecoder-icon-64.png') }}">
+    {% if request.endpoint == 'public.home' %}<link rel="preload" as="image" href="{{ url_for('static', filename='images/deecoder-hero.jpg') }}" fetchpriority="high">{% endif %}
     {% block structured_data %}{% endblock %}
     {% block extra_head %}{% endblock %}
 </head>
@@ -45,7 +50,7 @@
 
     <nav class="nav" aria-label="Main navigation">
         <a href="{{ url_for('public.home') }}" class="nav-brand">
-            <img src="{{ url_for('static', filename='images/DeeCoder_technologies_favicon.png') }}" alt="DeeCoder Technologies">
+            <img src="{{ url_for('static', filename='images/deecoder-icon-64.png') }}" alt="DeeCoder Technologies" width="64" height="64">
             <span class="brand-name">Dee<span>Coder</span> Technologies</span>
         </a>
         <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">

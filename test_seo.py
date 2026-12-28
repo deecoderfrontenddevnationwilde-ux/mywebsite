@@ -217,15 +217,33 @@ class SearchEngineOptimizationTests(unittest.TestCase):
         self.assertEqual(carousel.parent, soup.select_one("#home"))
         self.assertIsNone(carousel.find_parent(".hero-grid"))
         self.assertIn(
-            "/static/images/DeeCoder_technologies.png",
+            "/static/images/deecoder-hero.jpg",
             slides[0].img["src"],
         )
         self.assertTrue(slides[0].img["alt"].startswith("DeeCoder Technologies"))
         self.assertIn(
-            "/static/images/DeeCoder%20Academy.png",
-            slides[1].img["src"],
+            "/static/images/devmastery-hero.jpg",
+            slides[1].img["data-src"],
         )
+        self.assertNotIn("src", slides[1].img.attrs)
+        self.assertEqual(slides[0].img["fetchpriority"], "high")
         self.assertTrue(slides[1].img["alt"].startswith("DeeCoder Academy"))
+        for image_url in (slides[0].img["src"], slides[1].img["data-src"]):
+            with self.subTest(image_url=image_url):
+                image_response = self.client.get(image_url)
+                try:
+                    self.assertEqual(image_response.status_code, 200)
+                    self.assertEqual(image_response.mimetype, "image/jpeg")
+                    self.assertLess(len(image_response.data), 250_000)
+                finally:
+                    image_response.close()
+        icon_response = self.client.get(soup.select_one(".nav-brand img")["src"])
+        try:
+            self.assertEqual(icon_response.status_code, 200)
+            self.assertEqual(icon_response.mimetype, "image/png")
+            self.assertLess(len(icon_response.data), 15_000)
+        finally:
+            icon_response.close()
         self.assertEqual(len(indicators), 2)
         self.assertIsNotNone(carousel.select_one("[data-carousel-previous]"))
         self.assertIsNotNone(carousel.select_one("[data-carousel-next]"))

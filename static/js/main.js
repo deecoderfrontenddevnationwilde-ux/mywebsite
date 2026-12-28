@@ -46,6 +46,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const showSlide = index => {
                 activeIndex = (index + slides.length) % slides.length;
+                const deferredImage = slides[activeIndex].querySelector('img[data-src]');
+                if (deferredImage) {
+                    deferredImage.src = deferredImage.dataset.src;
+                    deferredImage.removeAttribute('data-src');
+                }
                 slides.forEach((slide, slideIndex) => {
                     const isActive = slideIndex === activeIndex;
                     slide.classList.toggle('is-active', isActive);
