@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site-motion.css', v='20261209-motion-overflow-fix') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/design-refresh.css', v='20261227-premium-site-refresh-12') }}">
     <link rel="icon" href="{{ url_for('static', filename='images/deecoder-icon-64.png') }}">
-    {% if request.endpoint == 'public.home' %}<link rel="preload" as="image" href="{{ url_for('static', filename='images/deecoder-hero.jpg') }}" fetchpriority="high">{% endif %}
+    {% if request.endpoint == 'public.home' %}<link rel="preload" as="image" href="{{ url_for('static', filename='images/deecoder-hero.jpg') }}" imagesrcset="{{ url_for('static', filename='images/deecoder-hero-960.jpg') }} 960w, {{ url_for('static', filename='images/deecoder-hero-1440.jpg') }} 1440w, {{ url_for('static', filename='images/deecoder-hero.jpg') }} 1672w" imagesizes="100vw" fetchpriority="high">{% endif %}
     {% block structured_data %}{% endblock %}
     {% block extra_head %}{% endblock %}
 </head>

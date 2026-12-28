@@ -138,6 +138,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Custom controls for homepage product videos
+    const deferredVideoPosters = document.querySelectorAll('video[data-poster]');
+    if ('IntersectionObserver' in window) {
+        const posterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.poster = entry.target.dataset.poster;
+                    entry.target.removeAttribute('data-poster');
+                    posterObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '600px 0px' });
+        deferredVideoPosters.forEach(video => posterObserver.observe(video));
+    } else {
+        deferredVideoPosters.forEach(video => {
+            video.poster = video.dataset.poster;
+            video.removeAttribute('data-poster');
+        });
+    }
+
     document.querySelectorAll('[data-video-player]').forEach(player => {
         const video = player.querySelector('video');
         const playButtons = player.querySelectorAll('[data-video-play]');

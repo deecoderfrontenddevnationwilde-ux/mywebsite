@@ -220,6 +220,13 @@ class SearchEngineOptimizationTests(unittest.TestCase):
             "/static/images/deecoder-hero.jpg",
             slides[0].img["src"],
         )
+        self.assertIn("/static/images/deecoder-hero-960.jpg 960w", slides[0].img["srcset"])
+        self.assertIn("/static/images/deecoder-hero-1440.jpg 1440w", slides[0].img["srcset"])
+        hero_preload = soup.find("link", attrs={"rel": "preload", "as": "image"})
+        self.assertIn(
+            "/static/images/deecoder-hero-960.jpg 960w",
+            hero_preload["imagesrcset"],
+        )
         self.assertTrue(slides[0].img["alt"].startswith("DeeCoder Technologies"))
         self.assertIn(
             "/static/images/devmastery-hero.jpg",
@@ -235,6 +242,18 @@ class SearchEngineOptimizationTests(unittest.TestCase):
                     self.assertEqual(image_response.status_code, 200)
                     self.assertEqual(image_response.mimetype, "image/jpeg")
                     self.assertLess(len(image_response.data), 250_000)
+                finally:
+                    image_response.close()
+        for image_url, max_bytes in (
+            ("/static/images/deecoder-hero-960.jpg", 100_000),
+            ("/static/images/deecoder-hero-1440.jpg", 170_000),
+        ):
+            with self.subTest(image_url=image_url):
+                image_response = self.client.get(image_url)
+                try:
+                    self.assertEqual(image_response.status_code, 200)
+                    self.assertEqual(image_response.mimetype, "image/jpeg")
+                    self.assertLess(len(image_response.data), max_bytes)
                 finally:
                     image_response.close()
         icon_response = self.client.get(soup.select_one(".nav-brand img")["src"])

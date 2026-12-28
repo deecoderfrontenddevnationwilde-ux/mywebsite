@@ -12,7 +12,7 @@
         <div class="hero-carousel hero-background-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="DeeCoder brand banners">
             <div class="hero-carousel-slides" aria-live="off">
                 <figure class="hero-carousel-slide is-active" data-carousel-slide aria-hidden="false">
-                    <img src="{{ url_for('static', filename='images/deecoder-hero.jpg') }}" alt="DeeCoder Technologies brand banner" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
+                    <img src="{{ url_for('static', filename='images/deecoder-hero.jpg') }}" srcset="{{ url_for('static', filename='images/deecoder-hero-960.jpg') }} 960w, {{ url_for('static', filename='images/deecoder-hero-1440.jpg') }} 1440w, {{ url_for('static', filename='images/deecoder-hero.jpg') }} 1672w" sizes="100vw" alt="DeeCoder Technologies brand banner" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
                 </figure>
                 <figure class="hero-carousel-slide" data-carousel-slide aria-hidden="true">
                     <img data-src="{{ url_for('static', filename='images/devmastery-hero.jpg') }}" alt="DeeCoder Academy DevMastery learning platform banner" width="1672" height="940" loading="lazy" decoding="async">
@@ -460,9 +460,9 @@
                 <article class="product-video-card reveal">
                     <div class="product-video-player" data-video-player>
                         {% if video.thumbnail_path %}
-                        <video id="product-video-{{ video.id }}" playsinline preload="metadata" poster="{{ url_for('public.uploaded_file', filename=video.thumbnail_path) }}" aria-label="{{ video.title }}" tabindex="0">
+                        <video id="product-video-{{ video.id }}" playsinline preload="none" data-poster="{{ url_for('public.uploaded_file', filename=video.thumbnail_path) }}" aria-label="{{ video.title }}" tabindex="0">
                         {% else %}
-                        <video id="product-video-{{ video.id }}" playsinline preload="metadata" aria-label="{{ video.title }}" tabindex="0">
+                        <video id="product-video-{{ video.id }}" playsinline preload="none" aria-label="{{ video.title }}" tabindex="0">
                         {% endif %}
                             <source src="{{ url_for('public.uploaded_file', filename=video.video_path) }}" type="{{ 'video/webm' if video.video_path.endswith('.webm') else 'video/mp4' }}">
                             Your browser does not support HTML5 video.
